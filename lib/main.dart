@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
 
-import 'pages/home_page.dart';
+import 'routes/app_routes.dart';
+import 'services/favorites_service.dart';
 
-void main() => runApp(const BandographyApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await FavoritesService.instance.init();
+  runApp(const BandographyApp());
+}
 
 class BandographyApp extends StatelessWidget {
   const BandographyApp({super.key});
@@ -24,6 +29,7 @@ class BandographyApp extends StatelessWidget {
         surfaceTintColor: Colors.transparent,
       ),
     ),
-    home: const HomePage(),
+    initialRoute: AppRoutes.home,
+    onGenerateRoute: AppRoutes.onGenerateRoute,
   );
 }
